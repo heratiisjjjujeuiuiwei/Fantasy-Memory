@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100d20">
+  <meta name="description" content="Fantasy Memory - بازی آنلاین حافظه دونفره">
+  <title>Fantasy Memory | بازی حافظه</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#">
+      <span class="brand-icon">✦</span>
+      <span>FANTASY <b>MEMORY</b></span>
+    </a>
+    <div class="connection">
+      <span id="connectionDot"></span>
+      <span id="connectionText">در حال اتصال...</span>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <section id="homeScreen" class="screen">
+      <div class="hero">
+        <div class="hero-symbol">✧</div>
+        <div class="eyebrow">A MAGICAL MEMORY EXPERIENCE</div>
+        <h1>دنیای <span>حافظه جادویی</span></h1>
+        <p>ذهن خود را به چالش بکش و در یک رقابت جادویی پیروز شو!</p>
+        <div class="hero-tags">
+          <span>♟ دو بازیکن</span>
+          <span>✦ ۱۶ کارت</span>
+          <span>♛ ۳ دور</span>
+        </div>
+      </div>
+
+      <div class="home-grid">
+        <article class="panel create-panel">
+          <div class="panel-icon">✧</div>
+          <h2>ساخت اتاق جدید</h2>
+          <p>یک اتاق جادویی بساز و منتظر بازیکن دوم بمان.</p>
+          <input id="playerName" maxlength="18" placeholder="نام نمایشی شما" autocomplete="nickname">
+          <button id="createRoomBtn" class="primary-btn">
+            <span>ساخت اتاق</span><span>✦</span>
+          </button>
+        </article>
+
+        <article class="panel rooms-panel">
+          <div class="panel-icon">⌘</div>
+          <h2>اتاق‌های آزاد</h2>
+          <p>به یکی از اتاق‌های منتظر بازیکن بپیوند.</p>
+          <button id="refreshRoomsBtn" class="secondary-btn">↻ به‌روزرسانی اتاق‌ها</button>
+          <div id="roomsList" class="rooms-list">
+            <div class="empty-state">در حال دریافت اتاق‌ها...</div>
+          </div>
+        </article>
+      </div>
+
+      <div id="homeMessage" class="message-box" hidden></div>
+    </section>
+
+    <section id="waitingScreen" class="screen" hidden>
+      <div class="panel waiting-panel">
+        <div class="waiting-orb">✧</div>
+        <div class="eyebrow">MAGICAL ROOM</div>
+        <h2>اتاق تو آماده است!</h2>
+        <p>منتظر ورود بازیکن دوم هستیم...</p>
+        <div class="room-code">
+          <span>شناسه اتاق</span>
+          <strong id="waitingRoomId">---</strong>
+        </div>
+        <div class="player-slots">
+          <div class="player-slot active">
+            <span>♙</span><b id="hostName">بازیکن اول</b><small>میزبان</small>
+          </div>
+          <div class="player-slot">
+            <span>♟</span><b>در انتظار...</b><small>بازیکن دوم</small>
+          </div>
+        </div>
+        <div class="loader"></div>
+        <button id="cancelRoomBtn" class="secondary-btn">لغو و خروج از اتاق</button>
+      </div>
+    </section>
+
+    <section id="gameScreen" class="screen" hidden>
+      <div class="game-heading">
+        <div>
+          <div class="eyebrow">FANTASY ARENA</div>
+          <h2>میدان رقابت</h2>
+        </div>
+        <div class="round-badge">دور <b id="roundNumber">۱</b> از ۳</div>
+      </div>
+
+      <div class="scoreboard">
+        <div class="score-card">
+          <span class="score-avatar">♙</span>
+          <div><small id="gamePlayer1Name">بازیکن اول</small><strong id="score1">۰</strong></div>
+          <span id="turn1" class="turn-indicator"></span>
+        </div>
+        <div class="score-card">
+          <span class="score-avatar">♟</span>
+          <div><small id="gamePlayer2Name">بازیکن دوم</small><strong id="score2">۰</strong></div>
+          <span id="turn2" class="turn-indicator"></span>
+        </div>
+      </div>
+
+      <div class="game-status" id="gameStatus">در حال آماده‌سازی بازی...</div>
+      <div id="gameBoard" class="game-board"></div>
+
+      <div class="game-bottom">
+        <div class="game-info">جفت‌های پیدا شده: <b id="pairsFound">۰</b> از ۸</div>
+        <button id="leaveGameBtn" class="text-btn">خروج از بازی</button>
+      </div>
+
+      <div class="chat-panel">
+        <div class="chat-header"><span>✉ چت بازی</span><small>گفت‌وگوی دو بازیکن</small></div>
+        <div id="chatMessages" class="chat-messages">
+          <div class="empty-state">هنوز پیامی ارسال نشده است.</div>
+        </div>
+        <form id="chatForm" class="chat-form">
+          <input id="chatInput" maxlength="300" placeholder="پیامت را بنویس..." autocomplete="off">
+          <button type="submit" aria-label="ارسال پیام">➤</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="resultScreen" class="screen" hidden>
+      <div class="panel result-panel">
+        <div class="result-star">🏆</div>
+        <div class="eyebrow">GAME COMPLETED</div>
+        <h2>پایان رقابت جادویی!</h2>
+        <h3 id="winnerText">برنده مشخص شد</h3>
+        <div id="finalScores" class="final-scores"></div>
+        <button id="backHomeBtn" class="primary-btn">بازگشت به صفحه اصلی</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>FANTASY MEMORY <span>✦</span> ساخته‌شده برای ذهن‌های جادویی</footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
